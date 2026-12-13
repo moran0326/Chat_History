@@ -1,0 +1,7 @@
+:root {
+ --color-paper:#fff;--color-sidebar:#f2f2f4;--color-ink:#202024;--color-secondary:#76767c;--color-tertiary:#a2a2aa;--color-rule:#dedee3;--color-blue:#087ffc;--color-blue-dark:#0063ce;--color-selection:#dceaff;--color-bubble:#e9e9eb;--color-bubble-ink:#17171b;--color-hover:#e7e7eb;--color-glass:rgba(255,255,255,.88);--color-shadow:rgba(25,30,46,.16);--color-scrim:rgba(25,25,31,.35);--color-highlight:#ffe59b;--color-focus:#0071e3;
+ --font-body:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;--font-display:var(--font-body);
+ --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;
+ --ease-out:cubic-bezier(.22,1,.36,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-fast:160ms;--dur-panel:280ms;
+ --radius-bubble:18px;--radius-control:8px;
+}

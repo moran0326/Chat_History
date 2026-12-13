@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f7"><title>Messages · Chat Turns</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="compose" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M14 4l4-3 4 4-3 4-9 9-5 1 1-5z"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 7v.2"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M4 8a9 9 0 1 1-1 6M4 3v5h5M12 7v5l3 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="m15 3 6 6-5 1-3 4v4l-3-3-5 6 4-7-3-3h4l4-3z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M4 9v6M8 5v14M12 8v8M16 3v18M20 9v6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 18V5m-6 6 6-6 6 6"/></symbol>
+</defs></svg>
+<div id="app" class="app">
+ <aside id="sidebar" class="sidebar" aria-label="Conversations">
+  <div class="sidebar-toolbar"><h1>Messages</h1><button class="icon-button" id="new-chat" aria-label="New message"><svg><use href="#compose"/></svg></button></div>
+  <label class="sidebar-search"><svg><use href="#search"/></svg><input id="contact-search" placeholder="Search" aria-label="Search conversations"><kbd>⌘ K</kbd></label>
+  <div class="pinned-contacts" id="pinned-contacts"></div><div id="conversation-list" class="conversation-list"></div>
+  <div class="sidebar-bottom"><span class="account-dot"></span>Messages in iCloud<svg><use href="#info"/></svg></div>
+ </aside>
+ <main class="conversation" id="conversation">
+  <header class="conversation-header">
+   <button class="icon-button mobile-back" id="mobile-back" aria-label="Show conversations"><svg class="reverse"><use href="#chevron"/></svg></button>
+   <button id="contact-button" class="contact-button" aria-label="Contact details"><span class="avatar header-avatar" data-person="mark">ML</span><span><strong id="contact-name">Mark Lee</strong><span class="contact-address" id="contact-address">iMessage</span></span><svg class="tiny"><use href="#chevron"/></svg></button>
+   <nav class="header-actions" aria-label="Conversation actions"><button class="icon-button" id="search-button" aria-label="Search this conversation"><svg><use href="#search"/></svg></button><button class="icon-button history-button" id="history-button" aria-label="Browse history" title="Browse history"><svg><use href="#history"/></svg><span>History</span></button><button class="icon-button" id="details-button" aria-label="Conversation details"><svg><use href="#info"/></svg></button></nav>
+  </header>
+  <div id="context-return-bar" hidden><button id="context-return" class="subtle-button">‹ Back to browsing</button></div>
+  <div class="search-bar" id="search-bar" hidden><svg><use href="#search"/></svg><input id="message-search" placeholder="Search in conversation" aria-label="Search in conversation"><span id="search-count"></span><button id="search-prev" aria-label="Previous result">‹</button><button id="search-next" aria-label="Next result">›</button><button id="search-done">Done</button></div>
+  <div class="archive-toolbar" id="archive-toolbar" aria-hidden="true"><div class="archive-date"><span id="range-title">2019–2026</span><span id="range-detail"></span></div><div class="archive-actions"><button class="subtle-button" id="photos-button"><svg><use href="#expand"/></svg>Photos</button><button class="subtle-button" id="archive-done">Done</button></div></div>
+  <div class="trace-bar" id="trace-bar" hidden><span id="trace-glyph"></span><div><strong id="trace-term"></strong><span id="trace-count"></span></div><button id="trace-prev" aria-label="Previous occurrence">‹</button><button id="trace-next" aria-label="Next occurrence">›</button><button id="trace-close" class="icon-button" aria-label="Stop following expression"><svg><use href="#close"/></svg></button></div>
+  <aside id="rhythm-dock" class="rhythm-dock" aria-label="Conversation rhythm" hidden><div class="rhythm-surface"><button id="rhythm-hide" aria-label="Hide timeline">×</button><div id="rhythm-view" hidden><div class="rhythm-labels"><span id="rhythm-start"></span><div id="rhythm-focus-label"><strong id="rhythm-date"></strong><small id="rhythm-count"></small></div><span id="rhythm-end"></span></div><div id="rhythm-track" class="rhythm-track" role="slider" aria-label="Travel through monthly message frequency" tabindex="0"><div id="rhythm-bars"></div><div id="rhythm-cursor"></div></div><div class="rhythm-caption"><span id="rhythm-note">Messages in sample · monthly</span><span>Drag to travel</span></div></div></div></aside><div class="workspace" id="workspace"><button id="browse-exit" class="browse-exit glass-control">‹ <span>Messages</span></button>
+   <div class="browse-floating" id="browse-floating" aria-label="Browse conversation">
+    <button id="date-control" class="floating-pill" aria-label="Choose date" aria-haspopup="dialog" aria-expanded="false"><span id="browse-date">November 2026</span><svg class="pill-chevron"><use href="#chevron"/></svg></button>
+    <button id="media-control" class="floating-pill" aria-label="Choose media" aria-haspopup="menu" aria-expanded="false"><svg><use href="#expand"/></svg><span id="browse-media">All messages</span><svg class="pill-chevron"><use href="#chevron"/></svg></button>
+   </div>
+   <section id="date-popover" class="browse-popover date-popover" role="dialog" aria-label="Choose a date" hidden><div class="time-switch" role="tablist" aria-label="Time navigation"><button id="calendar-tab" role="tab" aria-selected="true">Calendar</button><button id="rhythm-tab" role="tab" aria-selected="false">Rhythm</button></div><div id="calendar-view"><div class="calendar-toolbar"><select id="calendar-month" aria-label="Month"></select><select id="calendar-year" aria-label="Year"></select><button id="calendar-prev" class="calendar-arrow" aria-label="Previous available month">‹</button><button id="calendar-next" class="calendar-arrow" aria-label="Next available month">›</button></div><div class="calendar-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div id="calendar-days" class="calendar-days"></div><div class="calendar-footer"><span id="calendar-note"></span><button id="calendar-latest">Latest</button></div></div></section>
+   <div id="media-popover" class="browse-popover media-popover" role="menu" aria-label="Media type" hidden></div>
+   <section class="stage" id="stage" tabindex="0" aria-label="Conversation. Scroll to browse. In history, pinch to change scale."><div id="message-canvas" class="message-canvas"></div><div class="stage-empty" id="stage-empty" hidden></div></section>
+   <section id="history-study" aria-label="Browse conversation patterns" hidden></section>
+   <section id="media-library" class="media-library" aria-label="Shared media" hidden></section><aside class="held-panel" id="held-panel" aria-label="Held conversation" hidden><header><div><span id="held-date"></span><small id="held-time"></small></div><button id="release-held" class="icon-button" aria-label="Release conversation"><svg><use href="#close"/></svg></button></header><div id="held-messages" class="held-messages"></div><button id="held-locate" class="held-locate">Show in conversation<svg><use href="#chevron"/></svg></button></aside>
+   <nav id="year-rail" class="year-rail" aria-label="Browse by year"></nav>
+  </div>
+  <div id="archive-bottom" class="archive-bottom" aria-label="Zoom controls"><div class="scale-control"><button id="zoom-out" class="icon-button" aria-label="Zoom out">−</button><input id="scale" type="range" min="0" max="100" value="100" aria-label="Conversation scale"><button id="zoom-in" class="icon-button" aria-label="Zoom in">+</button><span id="scale-label">100%</span></div><button class="subtle-button" id="jump-latest">Latest<svg><use href="#chevron"/></svg></button></div>
+  <form class="composer" id="composer"><button class="icon-button add-button" type="button" id="add-button" aria-label="Add attachment"><svg><use href="#plus"/></svg></button><div class="compose-field"><input id="message-input" autocomplete="off" placeholder="iMessage" aria-label="Message"><button id="send-button" type="submit" aria-label="Send message" disabled><svg><use href="#arrow"/></svg></button><svg id="compose-audio"><use href="#audio"/></svg></div></form>
+ </main>
+</div>
+<div id="context-menu" class="context-menu" role="menu" hidden></div>
+<aside id="exchange-preview" class="exchange-preview" hidden aria-label="Exchange preview"></aside>
+<div id="details" class="details" role="complementary" aria-label="Contact details" hidden></div>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="lightbox-menu glass-control" id="lightbox-menu" aria-label="Photo actions">•••</button><button class="photo-nav photo-prev" id="photo-prev" aria-label="Previous photo">‹</button><button class="photo-nav photo-next" id="photo-next" aria-label="Next photo">›</button><button class="icon-button" id="close-lightbox" aria-label="Close photo"><svg><use href="#close"/></svg></button><img id="lightbox-image" alt=""><span id="lightbox-date"></span></div>
+<input type="file" id="file-input" accept="image/*" hidden>
+<div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
